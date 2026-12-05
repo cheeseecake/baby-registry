@@ -1,0 +1,9 @@
+{
+  "name": "santa-registry-server",
+  "private": true,
+  "type": "module",
+  "main": "src/server.mjs",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

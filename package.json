@@ -1,0 +1,25 @@
+{
+  "name": "baby-registry",
+  "private": true,
+  "type": "module",
+  "description": "Baby shower & gender reveal wishlist — React SPA + Express API. The backend ships as a Docker image; the frontend can deploy to GitHub Pages.",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "start": "node server/src/server.mjs",
+    "server-watch": "node --watch server/src/server.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^17.15.0",
+    "vitest": "^3.2.4"
+  }
+}

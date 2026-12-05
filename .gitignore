@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+server/data/store.json
+server/uploads/
+.devenv/
+.pre-commit-config.yaml
+coverage/
+*.log

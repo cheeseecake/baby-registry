@@ -1,0 +1,52 @@
+name: Deploy frontend (GitHub Pages)
+
+# Builds the Vite SPA and publishes client/dist to GitHub Pages.
+# The site is served at https://baby.chanelandnicholas.com via a custom domain
+# configured in repo Settings → Pages, backed by a CNAME record
+# baby.chanelandnicholas.com → <repo-owner>.github.io.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build & deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install client dependencies
+        run: npm --prefix client ci
+
+      - name: Build SPA
+        # VITE_API_BASE is an optional repo variable: leave it empty to keep
+        # same-origin /api calls (single-container deployments), or set it to
+        # the API's public origin when the frontend and backend are split.
+        run: npm --prefix client run build
+        env:
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: client/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
