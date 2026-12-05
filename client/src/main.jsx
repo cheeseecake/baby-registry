@@ -1,4 +1,5 @@
-import { StrictMode, createRoot } from 'react-dom/client';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import './styles.css';
 import PublicApp from './PublicApp.jsx';
 import AdminApp from './AdminApp.jsx';
