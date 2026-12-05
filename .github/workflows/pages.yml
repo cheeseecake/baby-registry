@@ -1,9 +1,10 @@
 name: Deploy frontend (GitHub Pages)
 
 # Builds the Vite SPA and publishes client/dist to GitHub Pages.
-# The site is served at https://baby.chanelandnicholas.com via a custom domain
-# configured in repo Settings → Pages, backed by a CNAME record
-# baby.chanelandnicholas.com → <repo-owner>.github.io.
+# The site is served at https://chanelandnicholas.com via a root-domain custom
+# domain configured in repo Settings → Pages. DNS records used:
+#   chanelandnicholas.com       A/AAAA → GitHub Pages IPs (185.199.x.x)
+#   www.chanelandnicholas.com   CNAME  → <repo-owner>.github.io
 
 on:
   push:

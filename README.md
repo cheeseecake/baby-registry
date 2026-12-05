@@ -33,11 +33,11 @@ npm run dev        # vite on :5173, API on :3000 (proxied in vite.config.mjs)
 
 Two independent artifacts:
 
-1. **Frontend — GitHub Pages** at `baby.chanelandnicholas.com`:
-   `.github/workflows/pages.yml` builds `client/dist` and deploys it. One-time
-   repo setup: enable Pages (source: GitHub Actions), add custom domain
-   `baby.chanelandnicholas.com`, and create the DNS record
-   `baby.chanelandnicholas.com CNAME → <owner>.github.io`.
+1. **Frontend — GitHub Pages** at `https://chanelandnicholas.com`:
+   `.github/workflows/pages.yml` builds `client/dist` and deploys it. The
+   one-time repo setup is done: Pages enabled with source "GitHub Actions",
+   custom domain registered, DNS pointing the apex at GitHub's Pages IPs
+   (A/AAAA records; `www.` uses a CNAME — see `.github/workflows/pages.yml`).
    The SPA calls the API same-origin by default; set the repo variable
    `VITE_API_BASE` to the API's public origin when frontend and backend are
    split across hosts (the homelab deployment does exactly this).
