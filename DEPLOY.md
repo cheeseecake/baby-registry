@@ -34,7 +34,13 @@ the certificate):
 
 `api.cherishwish.com` proxies to the existing backend at `main.nicholaslyz.com`.
 The backend reverse proxy must also accept the `api.cherishwish.com` hostname
-and route it to the Cherish Wish container.
+and route it to the Cherish Wish container. For example:
+
+- **Traefik:** add `Host(\`api.cherishwish.com\`)` to the existing router rule.
+- **Caddy:** add `api.cherishwish.com` to the same site address list as
+  `main.nicholaslyz.com`.
+- **Nginx:** add `server_name api.cherishwish.com;` to the existing server block,
+  or add a new block that proxies to the same upstream.
 
 In the GitHub repository:
 
