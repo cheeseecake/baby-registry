@@ -119,14 +119,15 @@ Two independent artifacts:
 1. **Frontend — GitHub Pages** at `https://cherishwish.com`:
    `.github/workflows/pages.yml` builds `client/dist` and deploys it. DNS uses
    GitHub Pages apex A/AAAA records and a `www` CNAME to `extrange.github.io`.
-   The SPA calls the API at `https://main.nicholaslyz.com` by default; set the
+   The SPA calls the API at `https://api.cherishwish.com` by default; set the
    repo variable `VITE_API_BASE` to override that origin. The build also emits
    `404.html`, so direct `/r/:slug` links resolve to the SPA on GitHub Pages.
 
 2. **Backend — Docker image** at `ghcr.io/extrange/baby-registry`:
    `.github/workflows/docker-image.yml` builds on every push to `main` using
-   the root `Dockerfile`. It serves the API at `https://main.nicholaslyz.com`.
-   Bind-mount `server/data` (store.json) and `server/uploads`, and set
+   the root `Dockerfile`. It serves the API at `https://api.cherishwish.com`,
+   which is a Cloudflare-proxied CNAME to the backend host. Bind-mount
+   `server/data` (store.json) and `server/uploads`, and set
    `ALLOWED_ORIGINS=https://cherishwish.com,https://www.cherishwish.com` so the
    split frontend can call the API. Bearer-token auth means no cookies are
    shared between the two origins. Uploaded `/uploads/...` paths are resolved

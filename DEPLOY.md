@@ -4,7 +4,7 @@
 
 - **Frontend:** GitHub Pages at `https://cherishwish.com`
 - **Backend:** Docker image `ghcr.io/extrange/baby-registry` served at
-  `https://main.nicholaslyz.com`
+  `https://api.cherishwish.com` (Cloudflare-proxied CNAME to the backend host)
 - **Data:** persistent `server/data/store.json` and `server/uploads/` on the
   backend host
 
@@ -30,9 +30,11 @@ the certificate):
 | AAAA | `@` | `2606:50c0:8002::153` |
 | AAAA | `@` | `2606:50c0:8003::153` |
 | CNAME | `www` | `extrange.github.io` |
+| CNAME | `api` | `main.nicholaslyz.com` (Cloudflare proxy on) |
 
-`main.nicholaslyz.com` is hosted separately and is already the backend
-hostname. Do not point it at GitHub Pages.
+`api.cherishwish.com` proxies to the existing backend at `main.nicholaslyz.com`.
+The backend reverse proxy must also accept the `api.cherishwish.com` hostname
+and route it to the Cherish Wish container.
 
 In the GitHub repository:
 
@@ -88,17 +90,17 @@ services:
 `server/data/store.json`. Change it later from `/developer` if needed.
 
 The container listens on port `3000`. Put your existing reverse proxy in
-front of it at `main.nicholaslyz.com`, with HTTPS and a request-body limit of
-at least `5m` for image uploads.
+front of it at `api.cherishwish.com` (and/or `main.nicholaslyz.com`), with
+HTTPS and a request-body limit of at least `5m` for image uploads.
 
 Verify:
 
 ```bash
-curl https://main.nicholaslyz.com/api/health
+curl https://api.cherishwish.com/api/health
 # {"ok":true}
 
 curl -H 'Origin: https://cherishwish.com' \
-  -I https://main.nicholaslyz.com/api/health
+  -I https://api.cherishwish.com/api/health
 # Access-Control-Allow-Origin: https://cherishwish.com
 ```
 
@@ -107,7 +109,7 @@ curl -H 'Origin: https://cherishwish.com' \
 The Pages workflow defaults to:
 
 ```text
-VITE_API_BASE=https://main.nicholaslyz.com
+VITE_API_BASE=https://api.cherishwish.com
 ```
 
 Override it with the repository variable `VITE_API_BASE` if the backend

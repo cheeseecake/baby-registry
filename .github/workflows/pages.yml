@@ -6,7 +6,7 @@ name: Deploy frontend (GitHub Pages)
 #   cherishwish.com       A/AAAA → GitHub Pages IPs (185.199.x.x)
 #   www.cherishwish.com   CNAME  → extrange.github.io
 #
-# The API is hosted separately, normally at https://main.nicholaslyz.com.
+# The API is hosted separately at https://api.cherishwish.com.
 
 on:
   push:
@@ -43,7 +43,7 @@ jobs:
         # points at the separately hosted backend.
         run: npm --prefix client run build
         env:
-          VITE_API_BASE: ${{ vars.VITE_API_BASE || 'https://main.nicholaslyz.com' }}
+          VITE_API_BASE: ${{ vars.VITE_API_BASE || 'https://api.cherishwish.com' }}
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
 
       - uses: actions/upload-pages-artifact@v3
